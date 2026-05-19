@@ -1,0 +1,272 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap");
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-leaf: var(--leaf);
+  --color-leaf-foreground: var(--leaf-foreground);
+  --color-sun: var(--sun);
+  --color-sun-foreground: var(--sun-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 1rem;
+  /* Light, clean, trust-focused landscaping palette */
+  --background: oklch(0.985 0.008 95);
+  --foreground: oklch(0.22 0.03 160);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.03 160);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.03 160);
+  --primary: oklch(0.42 0.12 155);
+  --primary-foreground: oklch(0.98 0.01 95);
+  --secondary: oklch(0.94 0.02 150);
+  --secondary-foreground: oklch(0.28 0.05 160);
+  --muted: oklch(0.95 0.01 120);
+  --muted-foreground: oklch(0.48 0.02 150);
+  --accent: oklch(0.93 0.04 145);
+  --accent-foreground: oklch(0.28 0.06 160);
+  --leaf: oklch(0.55 0.16 145);
+  --leaf-foreground: oklch(0.99 0.01 95);
+  --sun: oklch(0.82 0.16 85);
+  --sun-foreground: oklch(0.22 0.04 160);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.98 0.01 95);
+  --border: oklch(0.90 0.01 140);
+  --input: oklch(0.92 0.01 140);
+  --ring: oklch(0.42 0.12 155);
+
+  --gradient-leaf: linear-gradient(135deg, oklch(0.48 0.14 150), oklch(0.34 0.10 165));
+  --gradient-soft: linear-gradient(180deg, oklch(0.985 0.008 95) 0%, oklch(0.96 0.02 140) 100%);
+  --shadow-soft: 0 10px 30px -12px oklch(0.30 0.10 160 / 0.18);
+  --shadow-glow: 0 20px 60px -25px oklch(0.42 0.12 155 / 0.45);
+}
+
+/* Website 2 — Barbershop: dark, bold, amber */
+.theme-barber {
+  --background: oklch(0.14 0.01 50);
+  --foreground: oklch(0.96 0.01 80);
+  --card: oklch(0.18 0.01 50);
+  --card-foreground: oklch(0.96 0.01 80);
+  --popover: oklch(0.18 0.01 50);
+  --popover-foreground: oklch(0.96 0.01 80);
+  --primary: oklch(0.78 0.16 70);
+  --primary-foreground: oklch(0.14 0.01 50);
+  --secondary: oklch(0.22 0.01 50);
+  --secondary-foreground: oklch(0.96 0.01 80);
+  --muted: oklch(0.22 0.01 50);
+  --muted-foreground: oklch(0.68 0.02 70);
+  --accent: oklch(0.26 0.02 60);
+  --accent-foreground: oklch(0.96 0.01 80);
+  --border: oklch(0.28 0.01 60);
+  --input: oklch(0.24 0.01 60);
+  --ring: oklch(0.78 0.16 70);
+  --leaf: oklch(0.78 0.16 70);
+  --leaf-foreground: oklch(0.14 0.01 50);
+  --gradient-leaf: linear-gradient(135deg, oklch(0.82 0.17 75), oklch(0.62 0.18 50));
+  --gradient-soft: linear-gradient(180deg, oklch(0.16 0.01 50) 0%, oklch(0.12 0.01 50) 100%);
+  --shadow-soft: 0 10px 30px -12px oklch(0 0 0 / 0.5);
+  --shadow-glow: 0 20px 60px -25px oklch(0.78 0.16 70 / 0.55);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Website 3 — Café: warm cream, terracotta, serif elegance */
+.theme-cafe {
+  --background: oklch(0.97 0.02 80);
+  --foreground: oklch(0.22 0.04 40);
+  --card: oklch(0.99 0.01 80);
+  --card-foreground: oklch(0.22 0.04 40);
+  --popover: oklch(0.99 0.01 80);
+  --popover-foreground: oklch(0.22 0.04 40);
+  --primary: oklch(0.52 0.14 35);
+  --primary-foreground: oklch(0.98 0.01 80);
+  --secondary: oklch(0.93 0.03 75);
+  --secondary-foreground: oklch(0.30 0.05 40);
+  --muted: oklch(0.94 0.02 75);
+  --muted-foreground: oklch(0.45 0.04 50);
+  --accent: oklch(0.92 0.04 70);
+  --accent-foreground: oklch(0.28 0.06 40);
+  --border: oklch(0.88 0.02 70);
+  --input: oklch(0.92 0.02 70);
+  --ring: oklch(0.52 0.14 35);
+  --leaf: oklch(0.52 0.14 35);
+  --leaf-foreground: oklch(0.98 0.01 80);
+  --gradient-leaf: linear-gradient(135deg, oklch(0.56 0.15 40), oklch(0.42 0.12 30));
+  --gradient-soft: linear-gradient(180deg, oklch(0.97 0.02 80) 0%, oklch(0.93 0.03 75) 100%);
+  --shadow-soft: 0 10px 30px -12px oklch(0.30 0.10 40 / 0.15);
+  --shadow-glow: 0 20px 60px -25px oklch(0.52 0.14 35 / 0.35);
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Instrument Serif", "DM Sans", ui-sans-serif, system-ui, serif;
+}
+.theme-cafe h1, .theme-cafe h2, .theme-cafe h3, .theme-cafe h4 {
+  font-family: "Instrument Serif", ui-serif, Georgia, serif;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+/* Website 4 — Remodeling contractor: navy + brass, trust */
+.theme-contractor {
+  --background: oklch(0.98 0.005 240);
+  --foreground: oklch(0.18 0.04 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.04 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.04 260);
+  --primary: oklch(0.28 0.06 255);
+  --primary-foreground: oklch(0.98 0.01 240);
+  --secondary: oklch(0.94 0.01 240);
+  --secondary-foreground: oklch(0.22 0.05 255);
+  --muted: oklch(0.95 0.01 240);
+  --muted-foreground: oklch(0.45 0.03 250);
+  --accent: oklch(0.92 0.02 245);
+  --accent-foreground: oklch(0.22 0.05 255);
+  --border: oklch(0.88 0.01 245);
+  --input: oklch(0.93 0.01 245);
+  --ring: oklch(0.28 0.06 255);
+  --leaf: oklch(0.72 0.13 75);
+  --leaf-foreground: oklch(0.18 0.04 260);
+  --gradient-leaf: linear-gradient(135deg, oklch(0.32 0.07 255), oklch(0.20 0.05 260));
+  --gradient-soft: linear-gradient(180deg, oklch(0.98 0.005 240) 0%, oklch(0.93 0.01 245) 100%);
+  --shadow-soft: 0 10px 30px -12px oklch(0.20 0.05 260 / 0.18);
+  --shadow-glow: 0 20px 60px -25px oklch(0.20 0.05 260 / 0.45);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.theme-realty {
+  --background: oklch(0.14 0.02 250);
+  --foreground: oklch(0.96 0.01 90);
+  --card: oklch(0.18 0.025 250);
+  --card-foreground: oklch(0.96 0.01 90);
+  --popover: oklch(0.18 0.025 250);
+  --popover-foreground: oklch(0.96 0.01 90);
+  --primary: oklch(0.78 0.12 85);
+  --primary-foreground: oklch(0.14 0.02 250);
+  --secondary: oklch(0.22 0.03 250);
+  --secondary-foreground: oklch(0.96 0.01 90);
+  --muted: oklch(0.22 0.025 250);
+  --muted-foreground: oklch(0.70 0.02 90);
+  --accent: oklch(0.26 0.04 250);
+  --accent-foreground: oklch(0.96 0.01 90);
+  --border: oklch(0.28 0.03 250);
+  --input: oklch(0.22 0.025 250);
+  --ring: oklch(0.78 0.12 85);
+  --leaf: oklch(0.80 0.13 85);
+  --leaf-foreground: oklch(0.14 0.02 250);
+  --gradient-leaf: linear-gradient(135deg, oklch(0.80 0.13 85), oklch(0.68 0.14 70));
+  --gradient-soft: linear-gradient(180deg, oklch(0.14 0.02 250) 0%, oklch(0.18 0.025 250) 100%);
+  --shadow-soft: 0 12px 30px -14px oklch(0.05 0.02 250 / 0.55);
+  --shadow-glow: 0 24px 60px -22px oklch(0.78 0.12 85 / 0.40);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.theme-realty h1, .theme-realty h2, .theme-realty h3, .theme-realty h4 {
+  font-family: "Instrument Serif", serif;
+  letter-spacing: -0.01em;
+}
+
+.theme-studio {
+  --background: oklch(0.985 0.003 80);
+  --foreground: oklch(0.18 0.01 80);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.01 80);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.01 80);
+  --primary: oklch(0.20 0.01 80);
+  --primary-foreground: oklch(0.985 0.003 80);
+  --secondary: oklch(0.95 0.008 80);
+  --secondary-foreground: oklch(0.20 0.01 80);
+  --muted: oklch(0.95 0.005 80);
+  --muted-foreground: oklch(0.48 0.01 80);
+  --accent: oklch(0.92 0.04 60);
+  --accent-foreground: oklch(0.20 0.01 80);
+  --border: oklch(0.90 0.008 80);
+  --input: oklch(0.94 0.005 80);
+  --ring: oklch(0.20 0.01 80);
+  --leaf: oklch(0.68 0.14 45);
+  --leaf-foreground: oklch(0.985 0.003 80);
+  --gradient-leaf: linear-gradient(135deg, oklch(0.22 0.01 80), oklch(0.12 0.01 80));
+  --gradient-soft: linear-gradient(180deg, oklch(0.985 0.003 80) 0%, oklch(0.94 0.01 60) 100%);
+  --shadow-soft: 0 8px 24px -14px oklch(0.18 0.01 80 / 0.15);
+  --shadow-glow: 0 24px 60px -28px oklch(0.18 0.01 80 / 0.35);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  /* keep mobile call bar from covering content */
+  @media (max-width: 767px) {
+    body { padding-bottom: 4.5rem; }
+  }
+}
+
+@layer components {
+  .card-soft {
+    @apply rounded-2xl border border-border bg-card;
+    box-shadow: var(--shadow-soft);
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition;
+    background: var(--gradient-leaf);
+    color: var(--color-primary-foreground);
+    box-shadow: var(--shadow-glow);
+  }
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold border border-border bg-card hover:bg-accent transition;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--leaf)];
+  }
+}
